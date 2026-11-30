@@ -33,7 +33,7 @@ function get(){try{return localStorage.getItem(K)}catch(e){return null}}
 function put(v){try{localStorage.setItem(K,v);return true}catch(e){return false}}
 if(/[?&]reset\b/.test(location.search)){try{localStorage.removeItem(K)}catch(e){}history.replaceState(null,"",location.pathname)}
 function ok(v){return /^https:\x2f\x2fscript\.google\.com\x2fmacros\x2fs\x2f[\w-]+\x2fexec\?(.*&)?app=[^&]+/.test(v)}
-function open(v){s.style.display="none";f.style.display="block";f.src=v}
+function open(v){s.style.display="none";if(/[?&]cadre\b/.test(location.search)){f.style.display="block";f.src=v}else location.replace(v)}
 var v=get();if(v&&ok(v))open(v);else s.style.display="flex";
 document.getElementById("b").onclick=function(){var x=document.getElementById("u").value.trim();
  if(!ok(x)){document.getElementById("e").textContent="Ce lien ne ressemble pas au lien Match Agenda (…/exec?app=…).";return}
