@@ -1,0 +1,42 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Match Agenda</title>
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Match Agenda"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1b2140">
+<style>
+:root{--bg:#1b2140;--fg:#fff;--mut:rgba(255,255,255,.72);--acc:#d8342c}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#f{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f6f5f1;display:none}
+#s{min-height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px;box-sizing:border-box;text-align:center;
+ background:radial-gradient(60% 40% at 85% 0%,rgba(216,52,44,.55),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(59,108,255,.45),transparent 70%),var(--bg)}
+#s img{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+h1{font-size:24px;margin:20px 0 6px}p{color:var(--mut);margin:0 0 18px;max-width:420px}
+.card{width:100%;max-width:440px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px;box-sizing:border-box;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+input{width:100%;box-sizing:border-box;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:#fff}
+input::placeholder{color:rgba(255,255,255,.5)}
+button{margin-top:12px;width:100%;font:600 16px inherit;font-family:inherit;padding:13px;border:0;border-radius:12px;background:var(--acc);color:#fff}
+.err{color:#ffb3a8;font-size:14px;min-height:20px;margin-top:8px}
+small{display:block;color:var(--mut);margin-top:16px;max-width:420px}
+</style></head><body>
+<iframe id="f" title="Match Agenda" allow="clipboard-write; microphone; camera"></iframe>
+<div id="s"><img src="icon-180.png" alt=""><h1>Match Agenda</h1>
+ <p>Première ouverture : collez votre lien Match Agenda personnel. Il reste uniquement sur cet appareil.</p>
+ <div class="card"><input id="u" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Lien Match Agenda (script.google.com…)">
+ <button id="b">Enregistrer et ouvrir</button><div class="err" id="e"></div></div>
+ <small>Pour changer de lien plus tard : ouvrez cette page avec « ?reset » à la fin de l’adresse.</small></div>
+<script>
+(function(){var K="ma-link",f=document.getElementById("f"),s=document.getElementById("s");
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function put(v){try{localStorage.setItem(K,v);return true}catch(e){return false}}
+if(/[?&]reset\b/.test(location.search)){try{localStorage.removeItem(K)}catch(e){}history.replaceState(null,"",location.pathname)}
+function ok(v){return /^https:\x2f\x2fscript\.google\.com\x2fmacros\x2fs\x2f[\w-]+\x2fexec\?(.*&)?app=[^&]+/.test(v)}
+function open(v){s.style.display="none";f.style.display="block";f.src=v}
+var v=get();if(v&&ok(v))open(v);else s.style.display="flex";
+document.getElementById("b").onclick=function(){var x=document.getElementById("u").value.trim();
+ if(!ok(x)){document.getElementById("e").textContent="Ce lien ne ressemble pas au lien Match Agenda (…/exec?app=…).";return}
+ put(x);open(x)};
+})();
+</script></body></html>
